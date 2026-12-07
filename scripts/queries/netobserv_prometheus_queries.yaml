@@ -150,7 +150,7 @@
 - query: (sum(netobserv_agent_flow_batch_admission_waiters) by (pod, node) or on() vector(0))
   metricName: ebpfFlowBatchAdmissionWaiters
 
-- query: (sum(rate(netobserv_agent_flow_batch_admission_duration_seconds_sum[1m])) by (pod, node) or on() vector(0))
+- query: (sum(rate(netobserv_agent_flow_batch_admission_duration_seconds_sum[1m]) * 60) by (pod, node) or on() vector(0))
   metricName: ebpfFlowBatchAdmissionDurationSecondsPerMinute
 
 # Protobuf conversion pressure, split by exporter and agent.
@@ -160,7 +160,7 @@
 - query: (sum(rate(netobserv_agent_proto_conversion_records_total[1m]) * 60) by (exporter, pod, node) or on() vector(0))
   metricName: ebpfProtoConversionRecordsPerMinute
 
-- query: (sum(rate(netobserv_agent_proto_conversion_duration_seconds_sum[1m])) by (exporter, pod, node) or on() vector(0))
+- query: (sum(rate(netobserv_agent_proto_conversion_duration_seconds_sum[1m]) * 60) by (exporter, pod, node) or on() vector(0))
   metricName: ebpfProtoConversionDurationSecondsPerMinute
 
 - query: (histogram_quantile(0.95, sum by (le, exporter, pod, node) (rate(netobserv_agent_proto_conversion_duration_seconds_bucket[1m]))) or on() vector(0))
